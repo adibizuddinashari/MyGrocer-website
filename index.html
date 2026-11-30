@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MyGrocer™ · Kedai Runcit Layan Diri Pertama di Malaysia · …senang aje!</title>
-<meta name="description" content="MyGrocer™ ialah kedai runcit layan diri pertama di Malaysia. Masuk dengan face scan, ambil keperluan harian, check out guna e-wallet. Buka setiap hari 8 pagi – 10 malam di Taman Sri Sentosa dan Taman Medan." />
+<meta name="description" content="MyGrocer™ ialah kedai runcit layan diri pertama di Malaysia. Masuk dengan face scan, ambil keperluan harian, check out guna e-wallet. Buka setiap hari 8 pagi – 10 malam di Taman Sri Sentosa, Taman Medan dan Pantai Dalam." />
 <meta name="theme-color" content="#FFDE17" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MyGrocer™" />
@@ -194,6 +194,10 @@
   .loc-hours{margin-top:20px;padding:14px;background:var(--yellow-soft);border-radius:12px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
   .loc-hours b{font-weight:800}
   .loc-soon{margin-top:20px;padding:14px;background:var(--yellow-soft);border-radius:12px;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .loc-services{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
+  .loc-services-label{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .loc-services-logos{display:flex;align-items:center;gap:16px}
+  .loc-services-logos img{display:block;width:auto}
   .loc-tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
   .loc-tag{font-size:11px;padding:5px 10px;border-radius:999px;background:var(--purple-soft);color:var(--purple);font-weight:700;font-family:'Noto Sans',sans-serif}
   .loc-actions{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -445,6 +449,7 @@ function Hero(){
   const STORE_PHOTOS = [
     { src:"images/MyGrocer%20Store%20Front-web.jpg", alt:"MyGrocer store front", caption:"MyGrocer · Taman Sri Sentosa" },
     { src:"images/Taman%20Medan%20MyGrocer%20Shop-web.jpg", alt:"MyGrocer Taman Medan store front", caption:"MyGrocer · Taman Medan" },
+    { src:"images/Pantai%20Dalam%20MyGrocer%20Shop-web.jpg", alt:"MyGrocer Pantai Dalam store front", caption:"MyGrocer · Pantai Dalam" },
   ];
   const [idx,setIdx]=useState(0);
   useEffect(()=>{const it=setInterval(()=>setIdx(i=>(i+1)%SLIDES.length),5500);return()=>clearInterval(it)},[]);
@@ -600,13 +605,14 @@ function StoreLoc(){
   const mapRef = React.useRef(null);
   const leafletMap = React.useRef(null);
   const markersRef = React.useRef([]);
+  const groupRef = React.useRef(null);
   const didMount = React.useRef(false);
 
   const STORES = [
     {
       num: t("KEDAI #001 · BUKA SEKARANG","STORE #001 · OPEN NOW"),
-      name: "MyGrocer Taman Sri Sentosa",
-      addr: ["C-G-8, Block C Pangsapuri Kos Rendah AC4,","Jalan Taman Sri Sentosa,","Taman Sri Sentosa, 58000 Kuala Lumpur."],
+      name: "MyGrocer Taman Sri Sentosa AC4",
+      addr: ["Lot C-G-08, Jalan 8/133,","Taman Sri Sentosa, Jalan Klang Lama,","58000 Kuala Lumpur."],
       lat: 3.077523, lng: 101.655831,
       hours: t("Buka harian","Open daily"),
       hoursVal: "8:00 AM – 10:00 PM",
@@ -615,13 +621,39 @@ function StoreLoc(){
     },
     {
       num: t("KEDAI #002 · BUKA SEKARANG","STORE #002 · OPEN NOW"),
-      name: "MyGrocer Taman Medan",
-      addr: ["D-G-16, Apartment Medan Jaya,","Jalan PJS 2/1, Taman Dato Harun,","46000 Petaling Jaya, Selangor."],
+      name: "MyGrocer Taman Medan Block D",
+      addr: ["Blok D-G-16, Taman Medan Jaya 2A,","Jalan PJS 2/1,","46000 Petaling Jaya, Selangor."],
       lat: 3.0824027, lng: 101.6335341,
       hours: t("Buka harian","Open daily"),
       hoursVal: "8:00 AM – 10:00 PM",
       tags: [],
       open: true,
+    },
+    {
+      num: t("KEDAI #003 · BUKA SEKARANG","STORE #003 · OPEN NOW"),
+      name: "MyGrocer Pantai Dalam",
+      addr: ["18-0-5, Jalan 4/112a, Taman Bukit Angkasa,","Taman Angkasapuri, Pantai Dalam,","59200 Kuala Lumpur."],
+      lat: 3.109014, lng: 101.669517,
+      hours: t("Buka harian","Open daily"),
+      hoursVal: "8:00 AM – 10:00 PM",
+      tags: [],
+      open: true,
+    },
+    {
+      num: t("KEDAI #004 · AKAN DATANG","STORE #004 · COMING SOON"),
+      name: "MyGrocer Desa Mentari Block 9",
+      addr: ["B11-G-38 & 39, Jalan PJS 2D/1,","Desa Mentari 3,","46000 Petaling Jaya, Selangor."],
+      lat: null, lng: null,
+      tags: [],
+      open: false,
+    },
+    {
+      num: t("KEDAI #005 · AKAN DATANG","STORE #005 · COMING SOON"),
+      name: "MyGrocer Desa Mentari Block 4",
+      addr: ["B4-G-01, Blok 4, Jalan PJS 6/5D,","Desa Mentari,","46000 Petaling Jaya, Selangor Darul Ehsan."],
+      lat: null, lng: null,
+      tags: [],
+      open: false,
     },
   ];
 
@@ -646,13 +678,15 @@ function StoreLoc(){
       maxZoom: 19,
     }).addTo(map);
     STORES.forEach((store, i) => {
+      if (store.lat == null) return; // coming soon: no pin until we have coordinates
       const marker = L.marker([store.lat, store.lng], {icon: makeIcon(i, i===0)})
         .addTo(map)
         .bindPopup('<b>'+store.name+'</b>');
       marker.on('click', () => setActive(i));
-      markersRef.current.push(marker);
+      markersRef.current[i] = marker;
     });
-    const group = L.featureGroup(markersRef.current);
+    const group = L.featureGroup(markersRef.current.filter(Boolean));
+    groupRef.current = group;
     map.fitBounds(group.getBounds().pad(0.5));
     markersRef.current[0]?.openPopup();
     leafletMap.current = map;
@@ -662,8 +696,13 @@ function StoreLoc(){
     if (!didMount.current) { didMount.current = true; return; }
     if (!leafletMap.current) return;
     const store = STORES[active];
+    markersRef.current.forEach((m, i) => m && m.setIcon(makeIcon(i, i===active)));
+    if (store.lat == null) {
+      leafletMap.current.closePopup();
+      leafletMap.current.flyToBounds(groupRef.current.getBounds().pad(0.5), {duration:0.8});
+      return;
+    }
     leafletMap.current.flyTo([store.lat, store.lng], 15, {duration:0.8});
-    markersRef.current.forEach((m, i) => m.setIcon(makeIcon(i, i===active)));
     setTimeout(() => markersRef.current[active]?.openPopup(), 850);
   }, [active]);
 
@@ -679,7 +718,7 @@ function StoreLoc(){
             <div className="loc-dropdown">
               <select className="loc-select" value={active} onChange={e=>setActive(+e.target.value)}>
                 {STORES.map((store, i) => (
-                  <option key={i} value={i}>{store.name}</option>
+                  <option key={i} value={i}>{store.open ? store.name : store.name+" · "+t("Akan Datang","Coming Soon")}</option>
                 ))}
               </select>
               <span className="loc-select-arrow">&#9660;</span>
@@ -687,7 +726,7 @@ function StoreLoc(){
             <span className="loc-num" style={{marginTop:16}}>{s.num}</span>
             <div className="loc-title">{s.name}</div>
             <div className="loc-addr">
-              {s.addr[0]}<br/>{s.addr[1]}<br/>{s.addr[2]}
+              {s.addr.map((line,i)=>(<React.Fragment key={i}>{i>0 && <br/>}{line}</React.Fragment>))}
             </div>
             {s.hours ? (
               <div className="loc-hours">
@@ -699,15 +738,26 @@ function StoreLoc(){
                 {t("Kedai ini akan dibuka tidak lama lagi. Nantikan!","This store is opening soon. Stay tuned!")}
               </div>
             )}
+            {s.open && (
+              <div className="loc-services">
+                <span className="loc-services-label">{t("Turut disediakan","Also available")}</span>
+                <div className="loc-services-logos">
+                  <img src="assets/logo-epay.png" alt="ePay" style={{height:40}} loading="lazy"/>
+                  <img src="assets/logo-mykasih.png" alt="MyKasih" style={{height:26}} loading="lazy"/>
+                </div>
+              </div>
+            )}
             {s.tags.length > 0 && (
               <div className="loc-tags">
                 {s.tags.map(tag => <span key={tag} className="loc-tag">{tag}</span>)}
               </div>
             )}
+            {s.lat != null && (
             <div className="loc-actions">
               <a href={`https://waze.com/ul?ll=${s.lat},${s.lng}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{justifyContent:'center'}}><I.waze/> Waze</a>
               <a href={`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`} target="_blank" rel="noopener noreferrer" className="btn btn-yellow" style={{justifyContent:'center'}}><I.gmaps/> Google Maps</a>
             </div>
+            )}
           </div>
         </div>
       </div>
