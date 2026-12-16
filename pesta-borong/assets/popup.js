@@ -10,8 +10,8 @@
   if (Date.now() >= Date.parse(ENDS)) return;
 
   const TEXT = {
-    ms: { title: 'Pesta Borong di Puchong', date: '2–3 Januari', body: 'Makanan disediakan. Hadiah di pintu. Diskaun hebat.', go: 'Main, dapat baucar', close: 'Tutup' },
-    en: { title: 'Wholesale fair in Puchong', date: '2–3 January', body: 'Food provided. Door gifts. Big discounts.', go: 'Play for a voucher', close: 'Close' }
+    ms: { title: 'Pesta Borong di Puchong', date: '2–3 Januari', go: 'Main, dapat baucar', close: 'Tutup' },
+    en: { title: 'Wholesale fair in Puchong', date: '2–3 January', go: 'Play for a voucher', close: 'Close' }
   };
 
   const css = document.createElement('style');
@@ -19,8 +19,7 @@
 .fair-pop{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:40px 32px 28px;border:0;border-radius:0;background:#FFDE17;color:#5E2668;font:400 18px/1.6 "Noto Sans",system-ui,sans-serif;overflow:auto}
 .fair-pop::backdrop{background:rgb(27 20 48/.7)}
 .fair-pop h2{margin:0;font:800 clamp(26px,6vw,32px)/1.25 BioRhyme,Georgia,serif;letter-spacing:-.01em}
-.fair-pop .d{margin:4px 0 16px;font:800 clamp(40px,11vw,60px)/1.1 BioRhyme,Georgia,serif;letter-spacing:-.02em;color:#863694}
-.fair-pop p{margin:0 0 24px}
+.fair-pop .d{margin:4px 0 28px;font:800 clamp(40px,11vw,60px)/1.1 BioRhyme,Georgia,serif;letter-spacing:-.02em;color:#863694}
 .fair-pop a,.fair-pop button{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;box-sizing:border-box;font:700 17px/24px "Noto Sans",system-ui,sans-serif;cursor:pointer}
 .fair-pop a{background:#863694;color:#fff;text-decoration:none}
 .fair-pop a:hover{background:#5E2668}
@@ -33,7 +32,7 @@
     d.className = 'fair-pop';
     d.setAttribute('aria-labelledby', 'fairPopTitle');
     d.setAttribute('data-lenis-prevent', '');
-    d.innerHTML = `<h2 id="fairPopTitle">${t.title}</h2><div class="d">${t.date}</div><p>${t.body}</p><a>${t.go}</a><button type="button">${t.close}</button>`;
+    d.innerHTML = `<h2 id="fairPopTitle">${t.title}</h2><div class="d">${t.date}</div><a>${t.go}</a><button type="button">${t.close}</button>`;
     d.querySelector('a').href = page;
     d.querySelector('button').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });

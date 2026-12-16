@@ -187,7 +187,6 @@ a{color:inherit}
 .event h2{color:var(--deep);display:flex;flex-direction:column;gap:12px}
 .date{font-size:clamp(52px,8.9vw,128px);line-height:1.03;font-feature-settings:"lnum";white-space:nowrap}
 .event-name{font-size:clamp(24px,2.2vw,32px);line-height:1.4;font-weight:700;letter-spacing:0}
-.treats{margin-top:16px;font-weight:600;font-size:20px;line-height:30px;color:var(--deep)}
 .where{width:400px;flex:none;display:flex;flex-direction:column;gap:28px}
 .where address{line-height:30px}
 .where-links{display:flex;flex-wrap:wrap;gap:16px}
