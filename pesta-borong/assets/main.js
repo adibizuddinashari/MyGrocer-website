@@ -26,9 +26,11 @@
      Any link out of the current screen (Langkau, Terus ke laman, Tengok pas saya) opens the page. */
   const root = document.documentElement;
   const STAGE = { game: '#main', result: '#baucar' };
-  const setStage = s => { root.dataset.stage = s; };
+  let ready = false;
+  const setStage = s => { root.dataset.stage = s; if (s === 'page' && ready) toPage(); };
   const deep = location.hash && location.hash !== '#main' && document.querySelector(location.hash);
-  setStage(deep ? 'page' : 'game');
+  // One game per member: once a voucher is won the game is gone, so the page opens as normal
+  setStage(deep || saved.voucher > 0 ? 'page' : 'game');
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]:not([href="#"])');
     if (!a || root.dataset.stage === 'page') return;
@@ -216,10 +218,15 @@
       start.focus({ preventScroll: true });
       return;
     }
-    const got = Math.min(cfg.maxVoucher, count * cfg.ringgitPerNote);
-    // Best round counts until it is claimed; after that the member's voucher stays as it was
-    if (!saved.claimed) { saved.voucher = Math.max(saved.voucher, got); save(); }
-    $('#resultCount').textContent = `Power bos, ${count} keping!`;
+    // The first round that catches anything is the only one: its voucher is kept
+    saved.voucher = Math.min(cfg.maxVoucher, count * cfg.ringgitPerNote);
+    saved.caught = count;
+    save();
+    showResult();
+  }
+
+  function showResult() {
+    $('#resultCount').textContent = `Power bos, ${saved.caught || saved.voucher} keping!`;
     showVoucher();
     $('#simpan').hidden = saved.claimed;
     $('#sudah').hidden = !saved.claimed;
@@ -252,7 +259,37 @@
   }
 
   start.addEventListener('click', play);
-  $$('[data-replay]').forEach(b => b.addEventListener('click', play));
+
+  /* ---------- After the game: A (voucher saved) or B (not saved yet) ---------- */
+  const done = $('#selesai'), doneGo = $('#doneGo'), doneLink = $('#doneLink');
+  function renderDone() {
+    const won = saved.voucher > 0;
+    game.hidden = won;
+    done.hidden = !won;
+    $('.nav a[aria-label]').setAttribute('href', won ? '#selesai' : '#main');
+    if (!won) return;
+    const kept = saved.claimed;
+    $('#doneCount').textContent = `Power bos, ${saved.caught || saved.voucher} keping ditangkap.`;
+    $('#doneTitle').textContent = kept ? 'Baucar bos dah selamat dalam pas.' : 'Baucar bos belum disimpan.';
+    $('#doneText').textContent = kept
+      ? 'Guna di Pesta Borong Puchong, 2–3 Januari. Satu permainan setiap ahli.'
+      : 'Daftar percuma, baucar masuk dalam pas. Satu permainan setiap ahli.';
+    doneGo.textContent = kept ? 'Tengok pas saya' : `Simpan baucar ${rm(saved.voucher)}`;
+    doneGo.setAttribute('href', kept ? '#pas' : '#baucar');
+    doneLink.textContent = kept ? 'Kira bayaran stok' : 'Terus ke laman';
+    doneLink.setAttribute('href', kept ? '#bayar' : '#pas');
+    showVoucher();
+  }
+  // B: "Simpan baucar" opens the voucher sign-up on its own screen, as after the game
+  doneGo.addEventListener('click', e => {
+    if (saved.claimed) return;
+    e.preventDefault();
+    showResult();
+  });
+  function toPage() {
+    result.hidden = true;
+    renderDone();
+  }
   let lastW = innerWidth;
   addEventListener('resize', () => {
     if (game.dataset.state === 'open' && innerWidth !== lastW) { lastW = innerWidth; layout(); }
@@ -289,6 +326,7 @@
   function goPass() {
     setStage('page');
     showPass();
+    renderDone();
     pass.scrollIntoView();
     passTitle.focus({ preventScroll: true });
   }
@@ -348,6 +386,11 @@
           const reply = await res.json().catch(() => ({}));
           if (reply.ok === false) throw new Error(reply.error);
           code = reply.code || '';
+          // One voucher per WhatsApp number: a number that signed up before keeps its first voucher
+          if (typeof reply.baucar === 'number' && reply.baucar !== saved.voucher) {
+            saved.voucher = reply.baucar;
+            saved.caught = Math.round(reply.baucar / cfg.ringgitPerNote);
+          }
         }
         saved.step = 2;
         saved.code = code || saved.code;
@@ -393,5 +436,7 @@
 
   open();
   showPass();
+  ready = true;
+  renderDone();
   document.fonts?.ready.then(() => { if (game.dataset.state === 'open') layout(); });
 })();

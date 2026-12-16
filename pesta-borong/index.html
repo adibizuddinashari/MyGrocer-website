@@ -43,6 +43,23 @@
     </div>
   </section>
 
+  <!-- After the game: replaces the game once a voucher is won (one game per member) -->
+  <section class="done" id="selesai" aria-labelledby="doneTitle" hidden>
+    <span class="brand done-logo"><img src="assets/img/logo.webp" width="1200" height="158" alt="MyGrocer"><b class="tag" data-tag hidden></b></span>
+    <div class="pile pile-l" aria-hidden="true"><i class="n-d">Hi Bos</i><i class="n-w">Hi Bos</i><i class="n-g">Hi Bos</i></div>
+    <div class="pile pile-r" aria-hidden="true"><i class="n-g">Hi Bos</i><i class="n-d">Hi Bos</i><i class="n-w">Hi Bos</i><i class="n-g">Hi Bos</i></div>
+    <div class="done-mid">
+      <p class="done-count" id="doneCount"></p>
+      <p class="done-rm" data-voucher></p>
+      <h1 class="done-title" id="doneTitle"></h1>
+      <p class="done-text" id="doneText"></p>
+      <p class="done-actions">
+        <a class="btn" id="doneGo" href="#pas"></a>
+        <a class="link" id="doneLink" href="#bayar"></a>
+      </p>
+    </div>
+  </section>
+
   <!-- Result: what the notes are worth -->
   <section class="result" id="baucar" aria-labelledby="resultTitle" hidden>
     <div class="result-sum">

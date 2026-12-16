@@ -78,6 +78,23 @@ a{color:inherit}
 .notes .g{background:var(--green);color:#fff}
 .notes .d{background:var(--main);color:var(--yellow)}
 .notes .w{background:#fff;color:var(--deep)}
+/* After the game (Paper: "Hero after the game" A and B): the notes lie in two piles, the voucher takes the clock's place */
+.done{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:clip;background:var(--yellow);color:var(--deep);isolation:isolate}
+.done-logo{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));width:200px;translate:-50%;z-index:1}
+.done-mid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px;text-align:center}
+.done-count{font-weight:600;font-size:20px;line-height:28px}
+.done-rm{font:800 clamp(120px,min(19.5vw,30svh),280px)/.9 var(--head);letter-spacing:-.03em;white-space:nowrap}
+.done-title{font-size:clamp(30px,3.6vw,52px);line-height:1.2;letter-spacing:0;max-width:760px}
+.done-text{font-size:19px;line-height:30px;color:var(--ink);max-width:720px}
+.done-actions{display:flex;align-items:center;gap:32px;padding-top:12px}
+.done-actions .btn{font:800 clamp(20px,1.7vw,24px)/32px var(--head);min-height:64px;padding:14px 36px}
+.pile{position:absolute;z-index:0;width:420px;height:380px}
+.pile i{position:absolute;display:flex;align-items:center;justify-content:center;width:300px;height:140px;font:800 46px/1 var(--head);font-style:normal}
+.pile .n-g{background:var(--green);color:#fff}.pile .n-d{background:var(--main);color:var(--yellow)}.pile .n-w{background:#fff;color:var(--deep)}
+.pile-r{right:-70px;bottom:-40px;scale:.85;transform-origin:100% 100%}
+.pile-r i:nth-child(1){left:40px;top:230px;rotate:-4deg}.pile-r i:nth-child(2){left:70px;top:170px;rotate:5deg}.pile-r i:nth-child(3){left:30px;top:110px;rotate:-7deg}.pile-r i:nth-child(4){left:90px;top:50px;rotate:3deg}
+.pile-l{left:-80px;bottom:-70px;scale:.85;transform-origin:0 100%}
+.pile-l i:nth-child(1){left:20px;top:150px;rotate:6deg}.pile-l i:nth-child(2){left:60px;top:90px;rotate:-3deg}.pile-l i:nth-child(3){left:30px;top:30px;rotate:-9deg}
 .notes>.plus{pointer-events:none!important;color:var(--deep);font-size:34px;animation:plus .6s var(--out) forwards}
 @keyframes plus{from{opacity:1}to{opacity:0;margin-top:-60px}}
 
@@ -242,6 +259,17 @@ legend{margin-bottom:8px;padding:0}
 }
 @media(max-width:800px){
   .game-logo{width:170px}
+  .done{align-items:flex-start;padding-top:max(130px,16svh)}
+  .done-logo{left:24px;top:36px;bottom:auto;width:170px;translate:none}
+  .done-mid{gap:14px;width:100%}
+  .done-count{font-size:17px;line-height:24px}
+  .done-rm{font-size:clamp(88px,28vw,140px)}
+  .done-title{font-size:30px;line-height:38px}
+  .done-text{font-size:16px;line-height:25px}
+  .done-actions{flex-direction:column;gap:12px;width:100%}
+  .done-actions .btn{width:100%;font-size:21px}
+  .pile-l{display:none}
+  .pile-r{scale:.62;right:-60px;bottom:-50px}
   .result{display:block;min-height:0}
   .result-sum{min-height:100svh;padding:28px 24px 24px;gap:24px}
   .result .plate{width:167px;height:26px;padding:0}
