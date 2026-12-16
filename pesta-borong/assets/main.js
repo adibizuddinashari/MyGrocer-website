@@ -21,6 +21,21 @@
   const tag = asked || cfg.tag;
   $$('[data-tag]').forEach(el => { el.textContent = tag; el.hidden = !tag; });
 
+  /* ---------- Focus: the game, then the voucher sign-up, each alone on screen ----------
+     "game" and "result" hide the rest of the page so it cannot be scrolled to.
+     Any link out of the current screen (Langkau, Terus ke laman, Tengok pas saya) opens the page. */
+  const root = document.documentElement;
+  const STAGE = { game: '#main', result: '#baucar' };
+  const setStage = s => { root.dataset.stage = s; };
+  const deep = location.hash && location.hash !== '#main' && document.querySelector(location.hash);
+  setStage(deep ? 'page' : 'game');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]:not([href="#"])');
+    if (!a || root.dataset.stage === 'page') return;
+    const to = document.querySelector(a.getAttribute('href'));
+    if (to && !document.querySelector(STAGE[root.dataset.stage]).contains(to)) setStage('page');
+  });
+
   /* ---------- Game ---------- */
   const game = $('#main'), layer = $('#notes'), clock = $('#clock'), title = $('#gameTitle');
   const start = $('#start'), tally = $('#tally'), result = $('#baucar');
@@ -209,6 +224,7 @@
     $('#simpan').hidden = saved.claimed;
     $('#sudah').hidden = !saved.claimed;
     $('.result-jump').hidden = saved.claimed;
+    setStage('result');
     result.hidden = false;
     result.classList.remove('in');
     void result.offsetWidth;
@@ -271,6 +287,7 @@
   }
 
   function goPass() {
+    setStage('page');
     showPass();
     pass.scrollIntoView();
     passTitle.focus({ preventScroll: true });

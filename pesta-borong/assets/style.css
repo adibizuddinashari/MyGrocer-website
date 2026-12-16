@@ -12,6 +12,10 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.playing{overflow:hidden}
+/* Focus screens: only the game, then only the voucher sign-up, until the visitor moves on (main.js, setStage) */
+html[data-stage=game] main>section:not(#main),html[data-stage=result] main>section:not(#baucar){display:none}
+html[data-stage=game]{overflow:hidden}
+html[data-stage=game],html[data-stage=result]{overscroll-behavior:none}
 body,h1,h2,h3,p,ol,dl,dd,fieldset{margin:0;padding:0}
 body{font:400 18px/1.6 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--yellow);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
