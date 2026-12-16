@@ -2,15 +2,12 @@
    Add before </body> on mygrocer.com.my:
    <script src="FOLDER/assets/popup.js" defer></script>
    The link follows the folder this file sits in, so renaming the folder is safe.
-   Shows once a day per visitor and stops by itself after the fair. */
+   Shows on every visit and refresh, and stops by itself after the fair. */
 (() => {
   const ENDS = '2027-01-04T00:00:00+08:00';
-  const KEY = 'mygrocer.fair.popup';
   const page = new URL('../', document.currentScript.src).href;
-  const today = new Date().toDateString();
 
   if (Date.now() >= Date.parse(ENDS)) return;
-  try { if (localStorage.getItem(KEY) === today) return; } catch {}
 
   const TEXT = {
     ms: { title: 'Pesta Borong di Puchong', date: '2–3 Januari', body: 'Makanan disediakan. Hadiah di pintu. Diskaun hebat.', go: 'Main, dapat baucar', close: 'Tutup' },
@@ -44,7 +41,6 @@
     document.head.append(css);
     document.body.append(d);
     d.showModal();
-    try { localStorage.setItem(KEY, today); } catch {}
   }
   setTimeout(show, 1500);
 })();
