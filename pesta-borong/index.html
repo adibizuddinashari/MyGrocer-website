@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesta Borong MyGrocer Puchong, 2–3 Januari</title>
+<meta name="description" content="Borong stok niaga di gudang MyGrocer, Puchong. Main tangkap duit, dapat baucar untuk Pesta Borong 2–3 Januari.">
+<!-- Remove this line at launch -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFDE17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:title" content="Hi Bos! Tangkap duit, dapat baucar.">
+<meta property="og:description" content="Pesta Borong MyGrocer di Puchong, 2–3 Januari.">
+<meta property="og:url" content="https://mygrocer.com.my/pesta-borong/">
+<meta property="og:image" content="https://mygrocer.com.my/pesta-borong/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Papan tanda kuning MyGrocer Sdn. Bhd. di gudang Puchong">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mygrocer.com.my/pesta-borong/">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/biorhyme.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#pas">Langkau permainan</a>
+
+<main>
+  <!-- Game: the first thing a visitor sees -->
+  <section class="game" id="main" data-state="open" aria-labelledby="gameTitle">
+    <span class="brand game-logo"><img src="assets/img/logo.webp" width="1200" height="158" alt="MyGrocer"><b class="tag" data-tag hidden></b></span>
+    <div class="notes" id="notes" aria-hidden="true"></div>
+    <div class="game-mid">
+      <p class="clock" id="clock" aria-hidden="true">10</p>
+      <h1 class="game-title" id="gameTitle">Hi Bos! Tangkap duit, dapat baucar.</h1>
+      <button class="btn game-start" id="start" type="button">Mula, <span data-seconds>10</span> saat</button>
+      <p class="tally" id="tally" hidden>0 keping dapat</p>
+      <a class="link game-skip" href="#pas">Langkau, terus ke laman</a>
+      <p class="sr">Guna papan kekunci? Tekan Space untuk menangkap.</p>
+    </div>
+  </section>
+
+  <!-- Result: what the notes are worth -->
+  <section class="result" id="baucar" aria-labelledby="resultTitle" hidden>
+    <div class="result-sum">
+      <span class="brand"><img class="plate" src="assets/img/logo.webp" width="1200" height="158" alt="MyGrocer"><b class="tag" data-tag hidden></b></span>
+      <div>
+        <h2 class="result-title" id="resultTitle" tabindex="-1"><span id="resultCount"></span><br>Bos dapat baucar</h2>
+        <p class="result-rm" data-voucher>RM0</p>
+      </div>
+      <dl class="sum">
+        <div><dt>Contoh stok</dt><dd id="sumStock"></dd></div>
+        <div><dt>Tolak baucar bos</dt><dd class="minus" id="sumMinus"></dd></div>
+        <div class="sum-total"><dt>Bos bayar</dt><dd id="sumPay"></dd></div>
+      </dl>
+      <a class="btn btn-yellow result-jump" href="#simpan">Simpan baucar <span data-voucher></span></a>
+    </div>
+    <form class="result-form form" id="simpan" novalidate data-signup="baucar">
+      <div>
+        <h3 class="form-title">Simpan <span data-voucher></span> bos.</h3>
+        <p>Guna di Pesta Borong Puchong, 2–3 Januari.</p>
+      </div>
+      <div class="fields">
+        <p class="field"><label for="a-nama">Nama</label><input id="a-nama" name="nama" autocomplete="name" required></p>
+        <p class="field"><label for="a-tel">Nombor WhatsApp</label><input id="a-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></p>
+        <p class="field"><label for="a-mel">E-mel</label><input id="a-mel" name="emel" type="email" autocomplete="email" required></p>
+      </div>
+      <div class="form-end">
+        <button class="btn" type="submit">Simpan baucar <span data-voucher></span></button>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="demo" hidden>Mod demo: maklumat tidak dihantar.</p>
+        <p class="consent">Dengan mendaftar, bos setuju dengan <a href="terma.html">terma ahli</a> dan <a href="privasi.html">privasi</a>.</p>
+        <p class="pair"><a class="link" href="#pas">Terus ke laman</a></p>
+      </div>
+    </form>
+    <div class="result-form" id="sudah" hidden>
+      <div><h3 class="form-title">Baucar <span data-voucher></span> dah ada dalam pas bos.</h3><p>Guna di Pesta Borong Puchong, 2–3 Januari.</p></div>
+      <div class="form-end"><a class="btn" href="#pas">Tengok pas saya</a></div>
+    </div>
+  </section>
+
+  <!-- Pass -->
+  <section class="pass" id="pas" data-step="1" aria-labelledby="passTitle">
+    <header class="nav">
+      <a href="#main" aria-label="MyGrocer, ke atas"><span class="brand"><img class="plate" src="assets/img/logo.webp" width="1200" height="158" alt="MyGrocer"><b class="tag" data-tag hidden></b></span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav id="navLinks" aria-label="Utama">
+        <a href="#main">Main</a><a href="#bayar">Cara bayar</a><a href="#lokasi">Lokasi</a><a href="../">Laman utama</a>
+      </nav>
+    </header>
+
+    <div class="pass-head">
+      <h2 id="passTitle" tabindex="-1">Bos! Jom masuk mesin tangkap duit.</h2>
+      <p id="passText">Daftar dulu, kemudian jumpa di Pesta Borong Puchong, 2–3 Januari.</p>
+    </div>
+
+    <ol class="ticket" id="ticket">
+      <li class="part" data-part="1">
+        <span class="tick"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15 11 22 24 7"/></svg></span>
+        <div class="part-text">
+          <h3>Daftar ahli</h3>
+          <p class="when-active">Percuma. Isi nama, WhatsApp dan e-mel.</p>
+          <p class="when-done">Siap, bos.</p>
+          <a class="btn when-active" href="#daftar">Daftar sekarang</a>
+        </div>
+      </li>
+      <li class="part" data-part="2">
+        <span class="tick"></span>
+        <div class="part-text">
+          <h3>Borong stok</h3>
+          <p>Borong stok di gudang Puchong.</p>
+        </div>
+      </li>
+      <li class="part" data-part="3">
+        <span class="tick"></span>
+        <div class="part-text">
+          <h3>Tangkap duit</h3>
+          <p>Tunjuk pas dan resit. Dapat satu giliran.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="full" id="full" hidden>
+      <div class="ticket ticket-full">
+        <div class="part full-turn"><p><b>1</b><span>giliran mesin tangkap duit</span><small>Untuk setiap resit belian</small></p></div>
+        <div class="part full-info">
+          <div><p class="full-date">2–3 Jan 27</p><p id="fullMeta">Puchong</p></div>
+          <p class="full-voucher" id="fullVoucher" hidden>Baucar <span data-voucher></span></p>
+        </div>
+      </div>
+      <div class="full-actions">
+        <a class="btn btn-white" id="kira" href="#bayar">Kira bayaran stok saya</a>
+        <a class="btn btn-line" id="invite" href="https://wa.me/" target="_blank" rel="noopener">Ajak kawan di WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ways to pay -->
+  <section class="pay" id="bayar" aria-labelledby="payTitle">
+    <h2 id="payTitle">Bayar cara bos: <span>tunai, kad kredit atau ansuran</span></h2>
+    <div class="ways" id="ways">
+      <div class="way on"><button type="button" aria-pressed="true">Tunai</button><span>Bayar terus di kaunter</span></div>
+      <div class="way"><button type="button" aria-pressed="false">Kad kredit</button><span>Bayar terus di kaunter</span></div>
+      <div class="way"><button type="button" aria-pressed="false" data-calc aria-controls="calc">Ansuran BNPL</button><span class="ask">Tekan untuk kira</span></div>
+    </div>
+    <div class="calc" id="calc" hidden>
+      <div class="stock">
+        <p id="stockLabel">Harga stok bos</p>
+        <div class="stepper" role="group" aria-labelledby="stockLabel">
+          <button type="button" data-stock="-500" aria-label="Kurang RM500">−</button>
+          <output id="stock">RM3,000</output>
+          <button type="button" data-stock="500" aria-label="Tambah RM500">+</button>
+        </div>
+      </div>
+      <dl class="plans" id="plans">
+        <div><dt>3 bulan</dt><dd><span data-months="3">RM1,000</span> sebulan</dd></div>
+        <div><dt>6 bulan</dt><dd><span data-months="6">RM500</span> sebulan</dd></div>
+        <div><dt>9 bulan</dt><dd><span data-months="9">RM333</span> sebulan</dd></div>
+        <div><dt>12 bulan</dt><dd><span data-months="12">RM250</span> sebulan</dd></div>
+      </dl>
+    </div>
+    <p class="note">Anggaran sahaja, belum termasuk caj. Ansuran BNPL tertakluk kelulusan.</p>
+  </section>
+
+  <!-- Event -->
+  <section class="event" id="lokasi" aria-labelledby="eventTitle">
+    <img class="gate" src="assets/img/gate-1920.webp" srcset="assets/img/gate-900.webp 900w, assets/img/gate-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Papan tanda kuning MyGrocer Sdn. Bhd. di pagar gudang Puchong" loading="lazy">
+    <div class="event-row">
+      <div>
+        <h2 id="eventTitle"><span class="date">2–3 Jan 27</span> <span class="event-name">Pesta Borong di Puchong</span></h2>
+        <p class="treats">Makanan disediakan. Hadiah di pintu. Diskaun hebat.</p>
+      </div>
+      <div class="where">
+        <address>No. 19, Jalan PP 11/4, Alam Perdana Industrial Park, Taman Putra Perdana, 47130 Puchong. Cari papan kuning MyGrocer.</address>
+        <div class="where-links">
+          <a class="btn" href="https://waze.com/ul?q=MyGrocer%20Sdn%20Bhd%20Jalan%20PP%2011%2F4%20Puchong&amp;navigate=yes" target="_blank" rel="noopener">Buka Waze</a>
+          <a class="btn btn-dark-line" href="https://www.google.com/maps/search/?api=1&amp;query=MyGrocer%20Sdn.%20Bhd.%20(HQ%20%26%20Warehouse)%20Puchong" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign-up -->
+  <section class="join" id="daftar" aria-labelledby="joinTitle">
+    <h2 id="joinTitle">Bos! Jadi ahli dulu,
+Percuma!</h2>
+    <form class="form join-form" novalidate data-signup="daftar">
+      <div class="fields">
+        <p class="field"><label for="b-nama">Nama</label><input id="b-nama" name="nama" autocomplete="name" required></p>
+        <p class="field"><label for="b-tel">Nombor WhatsApp</label><input id="b-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></p>
+        <p class="field"><label for="b-mel">E-mel</label><input id="b-mel" name="emel" type="email" autocomplete="email" required></p>
+      </div>
+      <div class="join-end">
+        <fieldset>
+          <legend>Bos berniaga apa?</legend>
+          <label class="chip"><input type="radio" name="niaga" value="Pasar malam" checked><span>Pasar malam</span></label>
+          <label class="chip"><input type="radio" name="niaga" value="Gerai"><span>Gerai</span></label>
+          <label class="chip"><input type="radio" name="niaga" value="Kedai makan"><span>Kedai makan</span></label>
+        </fieldset>
+        <button class="btn btn-yellow" type="submit">Daftar</button>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <p class="demo" hidden>Mod demo: maklumat tidak dihantar.</p>
+        <p class="consent">Dengan mendaftar, bos setuju dengan <a href="terma.html">terma ahli</a> dan <a href="privasi.html">privasi</a>.</p>
+    </form>
+    <div class="joined" id="joined" hidden>
+      <p>Bos dah jadi ahli.</p>
+      <a class="btn btn-yellow" href="#pas">Tengok pas saya</a>
+    </div>
+    <footer class="foot">
+      <span class="brand"><img class="plate" src="assets/img/logo.webp" width="1200" height="158" alt="MyGrocer" loading="lazy"><b class="tag" data-tag hidden></b></span>
+      <p><a href="../">Beli runcit di MyGrocer</a><a href="terma.html">Terma ahli</a><a href="privasi.html">Privasi</a></p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

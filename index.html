@@ -372,6 +372,7 @@ function Nav(){
     {href:'#about', label:t('Tentang Kami','About Us')},
     {href:'#how',   label:t('Cara Guna','How It Works')},
     {href:'#contact',label:t('Lokasi','Location')},
+    {href:'pesta-borong/',label:'MyGrocer Plus'},
   ];
   useEffect(()=>{
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -866,5 +867,6 @@ function App(){
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
+<script src="pesta-borong/assets/popup.js" defer></script>
 </body>
 </html>
