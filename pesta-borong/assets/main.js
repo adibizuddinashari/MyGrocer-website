@@ -51,7 +51,52 @@
   const TALL = { w: 390, h: 844, notes: [
     ['g', -30, 60, 190, -14], ['d', 210, 110, 200, 12], ['w', 24, 176, 130, 8], ['w', 14, 655, 150, -10], ['g', 225, 615, 210, 8]] };
 
-  let notes = [], count = 0, left = 0, last = 0, raf = 0, hop = 0;
+  /* How hard the round is. Only one finger counts at a time, a grab is followed by a
+     short wait, and a tap on empty space locks you out for a moment, so tapping with
+     many fingers or mashing the screen doesn't pay. Notes speed up as time runs out. */
+  const HARD = {
+    speed: [0.42, 0.68],  // starting speed, as a share of the screen per second
+    speedUp: 0.7,         // up to 70% faster by the last second
+    shrink: 0.8,          // notes are 80% of their resting size while you play
+    gap: 160,             // ms after a grab before the next one counts
+    miss: 450             // ms locked out after tapping empty space
+  };
+
+  /* Sound, made in the browser so there is nothing to download. It starts on the
+     Mula tap, because phones only allow sound after a tap. */
+  const sfx = (() => {
+    let ac = null;
+    const tone = (f, at, dur, type, vol) => {
+      const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(ac.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    };
+    const on = () => ac && ac.state === 'running';
+    return {
+      unlock() {
+        try {
+          ac ??= new (window.AudioContext || window.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+        } catch { ac = null; }
+      },
+      // Cha-ching: two quick bright notes that climb a little with every catch
+      grab(n) {
+        if (!on()) return;
+        const up = 2 ** (Math.min(n, 14) / 24);
+        tone(988 * up, 0, 0.08, 'triangle', 0.22);
+        tone(1480 * up, 0.055, 0.2, 'triangle', 0.2);
+      },
+      miss() { if (on()) tone(150, 0, 0.14, 'square', 0.05); },
+      end() { if (on()) [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.18)); }
+    };
+  })();
+
+  let notes = [], count = 0, left = 0, last = 0, raf = 0, hop = 0, lock = 0;
   const rand = (a, b) => a + Math.random() * (b - a);
   const place = n => { n.el.style.transform = `translate(${n.x}px,${n.y}px) rotate(${n.r}deg)`; };
 
@@ -78,7 +123,8 @@
 
   function launch(n) {
     const s = Math.max(game.clientWidth, game.clientHeight * 0.75);
-    const a = rand(0, Math.PI * 2), v = rand(0.28, 0.5) * s;
+    const late = game.dataset.state === 'play' ? 1 - Math.max(0, left) / cfg.seconds : 0;
+    const a = rand(0, Math.PI * 2), v = rand(...HARD.speed) * s * (1 + HARD.speedUp * late);
     n.vx = Math.cos(a) * v; n.vy = Math.sin(a) * v; n.vr = rand(-70, 70); n.wob = rand(0, 6);
   }
 
@@ -129,6 +175,8 @@
   function grab(n) {
     if (game.dataset.state !== 'play') return;
     count++;
+    lock = performance.now() + HARD.gap;
+    sfx.grab(count);
     navigator.vibrate?.(12);
     tally.textContent = `${count} keping dapat`;
     const plus = document.createElement('div');
@@ -140,15 +188,21 @@
     respawn(n);
   }
 
-  layer.addEventListener('pointerdown', e => {
+  // Only the first finger on the screen counts; extra fingers do nothing
+  game.addEventListener('pointerdown', e => {
+    if (game.dataset.state !== 'play' || !e.isPrimary) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < lock) return;
     const n = notes.find(n => n.el === e.target);
-    if (n) { e.preventDefault(); grab(n); }
+    if (n) grab(n);
+    else { lock = now + HARD.miss; sfx.miss(); }
   });
 
   document.addEventListener('keydown', e => {
     if (game.dataset.state !== 'play' || e.code !== 'Space') return;
     e.preventDefault();
-    if (e.repeat) return;
+    if (e.repeat || performance.now() < lock) return;
     const W = game.clientWidth, H = game.clientHeight;
     const seen = notes.filter(n => n.x > 0 && n.y > 0 && n.x + n.w < W && n.y + n.h < H);
     if (seen.length) grab(seen[Math.floor(Math.random() * seen.length)]);
@@ -196,8 +250,15 @@
   }
 
   function play() {
-    count = 0; left = cfg.seconds; hop = 0;
+    count = 0; left = cfg.seconds; hop = 0; lock = 0;
+    sfx.unlock();
     result.hidden = true;
+    for (const n of notes) {
+      n.w *= HARD.shrink; n.h *= HARD.shrink;
+      n.el.style.width = n.w + 'px';
+      n.el.style.height = n.h + 'px';
+      n.el.style.fontSize = n.w * 0.153 + 'px';
+    }
     start.blur();
     scrollTo({ top: game.offsetTop, behavior: 'instant' });
     document.documentElement.classList.add('playing');
@@ -218,6 +279,7 @@
       start.focus({ preventScroll: true });
       return;
     }
+    sfx.end();
     // The first round that catches anything is the only one: its voucher is kept
     saved.voucher = Math.min(cfg.maxVoucher, count * cfg.ringgitPerNote);
     saved.caught = count;
