@@ -56,8 +56,8 @@
      many fingers or mashing the screen doesn't pay. Notes speed up as time runs out. */
   const HARD = {
     speed: [0.42, 0.68],  // starting speed, as a share of the screen per second
-    speedUp: 0.7,         // up to 70% faster by the last second
-    shrink: 0.8,          // notes are 80% of their resting size while you play
+    speedUp: 0.8,         // up to 80% faster by the last second
+    shrink: 0.7,          // notes are 30% smaller than at rest while you play
     gap: 160,             // ms after a grab before the next one counts
     miss: 450             // ms locked out after tapping empty space
   };
