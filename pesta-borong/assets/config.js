@@ -14,5 +14,5 @@ window.FAIR = {
   // Sign-up. Empty = demo mode: the flow works but nothing is sent or saved.
   // Otherwise a URL that accepts a JSON POST and answers 2xx,
   // optionally with {"code": "P014"} to print on the pass.
-  formEndpoint: "https://script.google.com/macros/s/AKfycbwUwn56CQs_9s2dNE3ddjHI83QkYkB9EsoC6dkPCpsYeYomPE6Ll0-tcoTXPoTElHh7/exec"
+  formEndpoint: "https://script.google.com/macros/s/AKfycbwkTg1TjnzBIZgrCmyR7iPCR-gvc6EM6eq4H5gJulf79KrmTMBlOKmNEjrPg60JC93M/exec"
 };
