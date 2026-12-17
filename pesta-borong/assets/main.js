@@ -23,7 +23,7 @@
 
   /* ---------- Focus: the game, then the voucher sign-up, each alone on screen ----------
      "game" and "result" hide the rest of the page so it cannot be scrolled to.
-     Any link out of the current screen (skip, Terus ke laman, Tengok pas saya) opens the page. */
+     Any link out of the current screen (skip, Terus ke laman, tiket masuk) opens the page. */
   const root = document.documentElement;
   const STAGE = { game: '#main', result: '#baucar' };
   let ready = false;
@@ -270,11 +270,11 @@
     if (!won) return;
     const kept = saved.claimed;
     $('#doneCount').textContent = `Power bos, ${saved.caught || saved.voucher} keping ditangkap.`;
-    $('#doneTitle').textContent = kept ? 'Baucar bos dah selamat dalam pas.' : 'Baucar bos belum disimpan.';
+    $('#doneTitle').textContent = kept ? 'Voucher anda selamat dalam tiket masuk' : 'Baucar bos belum disimpan.';
     $('#doneText').textContent = kept
       ? 'Guna di Pesta Borong Puchong, 2–3 Januari. Satu permainan setiap ahli.'
       : 'Daftar percuma, baucar masuk dalam pas. Satu permainan setiap ahli.';
-    doneGo.textContent = kept ? 'Tengok pas saya' : `Simpan baucar ${rm(saved.voucher)}`;
+    doneGo.textContent = kept ? 'tiket masuk' : `Simpan baucar ${rm(saved.voucher)}`;
     doneGo.setAttribute('href', kept ? '#pas' : '#baucar');
     doneLink.textContent = kept ? 'Kira bayaran stok' : 'Terus ke laman';
     doneLink.setAttribute('href', kept ? '#bayar' : '#pas');
