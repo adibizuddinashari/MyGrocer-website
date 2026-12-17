@@ -23,7 +23,7 @@
 
   /* ---------- Focus: the game, then the voucher sign-up, each alone on screen ----------
      "game" and "result" hide the rest of the page so it cannot be scrolled to.
-     Any link out of the current screen (Langkau, Terus ke laman, Tengok pas saya) opens the page. */
+     Any link out of the current screen (skip, Terus ke laman, Tengok pas saya) opens the page. */
   const root = document.documentElement;
   const STAGE = { game: '#main', result: '#baucar' };
   let ready = false;
@@ -49,7 +49,7 @@
     ['g', 70, 90, 240, -14], ['w', 330, 250, 160, 22], ['w', -50, 400, 260, 9], ['d', 150, 670, 300, -8], ['d', 560, -30, 200, 6],
     ['w', 940, 150, 180, -20], ['d', 1170, 50, 300, 12], ['g', 1180, 390, 220, -10], ['g', 1010, 690, 270, 16]] };
   const TALL = { w: 390, h: 844, notes: [
-    ['g', -30, 60, 190, -14], ['d', 210, 110, 200, 12], ['w', 24, 176, 130, 8], ['w', 14, 655, 150, -10], ['g', 200, 640, 210, 14]] };
+    ['g', -30, 60, 190, -14], ['d', 210, 110, 200, 12], ['w', 24, 176, 130, 8], ['w', 14, 655, 150, -10], ['g', 225, 615, 210, 8]] };
 
   let notes = [], count = 0, left = 0, last = 0, raf = 0, hop = 0;
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -63,7 +63,7 @@
     notes = set.notes.map(([c, x, y, w, r]) => {
       const el = document.createElement('div');
       el.className = c;
-      el.textContent = 'Hi Bos';
+      el.textContent = 'Hi Bos!';
       const nw = w * k, nh = nw * 0.467;
       el.style.width = nw + 'px';
       el.style.height = nh + 'px';
@@ -202,7 +202,7 @@
     scrollTo({ top: game.offsetTop, behavior: 'instant' });
     document.documentElement.classList.add('playing');
     game.dataset.state = 'play';
-    title.textContent = 'Cepat bos, tangkap!';
+    title.textContent = 'Cepat, grab it!';
     start.hidden = true;
     tally.hidden = false;
     tally.textContent = '0 keping dapat';
@@ -299,7 +299,7 @@
   const pass = $('#pas'), passTitle = $('#passTitle'), passText = $('#passText');
   const HEAD = {
     1: 'Bos! Jom masuk mesin tangkap duit.',
-    2: 'Pas siap, bos! Jumpa di Puchong.'
+    2: 'Tiket siap! Jumpa di Puchong.'
   };
 
   function showPass() {
