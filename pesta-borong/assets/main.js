@@ -53,10 +53,10 @@
 
   /* How hard the round is. Only one finger counts at a time, a grab is followed by a
      short wait, and a tap on empty space locks you out for a moment, so tapping with
-     many fingers or mashing the screen doesn't pay. Notes speed up as time runs out. */
+     many fingers or mashing the screen doesn't pay. */
   const HARD = {
-    speed: [0.42, 0.68],  // starting speed, as a share of the screen per second
-    speedUp: 0.8,         // up to 80% faster by the last second
+    speed: [0.28, 0.5],   // the original speed, as a share of the screen per second
+    speedUp: 0,           // no speed-up as time runs out
     shrink: 0.7,          // notes are 30% smaller than at rest while you play
     gap: 160,             // ms after a grab before the next one counts
     miss: 450             // ms locked out after tapping empty space
