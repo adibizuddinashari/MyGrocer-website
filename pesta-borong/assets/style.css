@@ -63,7 +63,8 @@ a{color:inherit}
 
 /* Game */
 .game{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:clip;background:var(--yellow);color:var(--deep);isolation:isolate;-webkit-user-select:none;user-select:none}
-.game-logo{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));width:200px;translate:-50%;z-index:1}
+/* Logo on the game and after-game screens: top centre on desktop (Paper, 103px from the top of a 900px screen), bottom centre / top left on phones */
+.game-logo,.done-logo{position:absolute;left:50%;top:clamp(24px,11.4svh,103px);width:350px;translate:-50%;z-index:1}
 .game-mid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6svh,28px);padding:24px;text-align:center}
 .clock{font:800 clamp(150px,min(21vw,34svh),300px)/.87 var(--head);letter-spacing:-.02em}
 .game-title{font-size:clamp(32px,3.9vw,56px);line-height:1.15;letter-spacing:0;max-width:700px}
@@ -80,7 +81,6 @@ a{color:inherit}
 .notes .w{background:#fff;color:var(--deep)}
 /* After the game (Paper: "Hero after the game" A and B): the notes lie in two piles, the voucher takes the clock's place */
 .done{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:clip;background:var(--yellow);color:var(--deep);isolation:isolate}
-.done-logo{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));width:200px;translate:-50%;z-index:1}
 .done-mid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px;text-align:center}
 .done-count{font-weight:600;font-size:20px;line-height:28px}
 .done-rm{font:800 clamp(120px,min(19.5vw,30svh),280px)/.9 var(--head);letter-spacing:-.03em;white-space:nowrap}
@@ -258,7 +258,7 @@ legend{margin-bottom:8px;padding:0}
   .pass{min-height:0}
 }
 @media(max-width:800px){
-  .game-logo{width:170px}
+  .game-logo{top:auto;bottom:max(28px,env(safe-area-inset-bottom));width:170px}
   .done{align-items:flex-start;padding-top:max(130px,16svh)}
   .done-logo{left:24px;top:36px;bottom:auto;width:170px;translate:none}
   .done-mid{gap:14px;width:100%}
@@ -314,6 +314,8 @@ legend{margin-bottom:8px;padding:0}
 }
 @media(max-width:380px){.calc .plans>div,.calc .plans>div:first-child{font-size:17px}.way{flex-wrap:wrap}}
 @media(max-height:640px) and (min-width:801px){.clock{font-size:150px}}
+/* Short laptop screens: the logo sits higher and smaller, and the content moves down to clear it */
+@media(max-height:860px) and (min-width:801px){.game,.done{padding-top:110px}.game-logo,.done-logo{top:66px;width:280px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
