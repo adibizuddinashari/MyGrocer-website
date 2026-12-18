@@ -6,24 +6,27 @@
 (() => {
   const ENDS = '2027-01-04T00:00:00+08:00';
   const page = new URL('../', document.currentScript.src).href;
+  const mast = new URL('img/masthead.webp', document.currentScript.src).href;
 
   if (Date.now() >= Date.parse(ENDS)) return;
 
   const TEXT = {
-    ms: { title: 'Pesta Borong di Puchong', date: '2–3 Januari', go: 'Main, dapat baucar', close: 'Tutup' },
-    en: { title: 'Wholesale fair in Puchong', date: '2–3 January', go: 'Play for a voucher', close: 'Close' }
+    ms: { title: 'Pesta Borong MyGrocer XL 2026', date: '2–3 Januari 2027', go: 'Main, dapat baucar', close: 'Tutup' },
+    en: { title: 'Pesta Borong MyGrocer XL 2026, wholesale fair', date: '2–3 January 2027', go: 'Play for a voucher', close: 'Close' }
   };
 
   const css = document.createElement('style');
   css.textContent = `
-.fair-pop{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:40px 32px 28px;border:0;border-radius:0;background:#FFDE17;color:#5E2668;font:400 18px/1.6 "Noto Sans",system-ui,sans-serif;overflow:auto}
+.fair-pop{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:40px 32px 28px;text-align:center;border:0;border-radius:0;background:#FFDE17;color:#5E2668;font:400 18px/1.6 "Noto Sans",system-ui,sans-serif;overflow:auto}
 .fair-pop::backdrop{background:rgb(27 20 48/.7)}
-.fair-pop h2{margin:0;font:800 clamp(26px,6vw,32px)/1.25 BioRhyme,Georgia,serif;letter-spacing:-.01em}
-.fair-pop .d{margin:4px 0 28px;font:800 clamp(40px,11vw,60px)/1.1 BioRhyme,Georgia,serif;letter-spacing:-.02em;color:#863694}
+/* Masthead from Paper: 443px wide on a 520px pop-up */
+.fair-pop h2{margin:0 auto;width:min(443px,100%)}
+.fair-pop h2 img{display:block;width:100%;height:auto}
+.fair-pop .d{margin:8px 0 20px;font:800 min(45px,calc((100vw - 96px)/9.4))/1.6 BioRhyme,Georgia,serif;letter-spacing:-.02em;color:#863694;white-space:nowrap}
 .fair-pop a,.fair-pop button{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;box-sizing:border-box;font:700 17px/24px "Noto Sans",system-ui,sans-serif;cursor:pointer}
 .fair-pop a{background:#863694;color:#fff;text-decoration:none}
 .fair-pop a:hover{background:#5E2668}
-.fair-pop button{margin-top:8px;border:0;background:none;color:#5E2668;text-decoration:underline;text-underline-offset:5px}
+.fair-pop button{margin-top:4px;border:0;background:none;color:#5E2668;text-decoration:underline;text-underline-offset:5px}
 .fair-pop :focus-visible{outline:3px solid #5E2668;outline-offset:3px}`;
 
   function show() {
@@ -32,7 +35,7 @@
     d.className = 'fair-pop';
     d.setAttribute('aria-labelledby', 'fairPopTitle');
     d.setAttribute('data-lenis-prevent', '');
-    d.innerHTML = `<h2 id="fairPopTitle">${t.title}</h2><div class="d">${t.date}</div><a>${t.go}</a><button type="button">${t.close}</button>`;
+    d.innerHTML = `<h2 id="fairPopTitle"><img src="${mast}" width="900" height="394" alt="${t.title}"></h2><div class="d">${t.date}</div><a>${t.go}</a><button type="button">${t.close}</button>`;
     d.querySelector('a').href = page;
     d.querySelector('button').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
