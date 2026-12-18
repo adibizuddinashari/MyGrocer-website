@@ -3,7 +3,7 @@
 window.FAIR = {
   // Name under the MyGrocer logo: "Plus", "XL", "BB", or "" for the logo alone.
   // To compare them without editing, add ?nama=plus, ?nama=xl or ?nama=bb to the address.
-  tag: "Plus",
+  tag: "",
 
   // Game
   seconds: 10,        // how long one round lasts
