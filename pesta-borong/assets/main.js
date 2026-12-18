@@ -44,11 +44,13 @@
   const OPEN_TITLE = title.textContent;
   const pad = n => String(n).padStart(2, '0');
 
-  // x, y and width as designed, on a 1440x900 and a 390x844 screen; r in degrees
-  const WIDE = { w: 1440, h: 900, notes: [
+  /* x, y and width as designed, on a 1440x900 and a 390x844 screen; r in degrees.
+     play: card size while you play, against the size at rest. Desktop cards grow and
+     phone cards shrink, so both cover about the same share of the screen. */
+  const WIDE = { w: 1440, h: 900, play: 1.2, notes: [
     ['g', 70, 90, 240, -14], ['w', 330, 250, 160, 22], ['w', -50, 400, 260, 9], ['d', 150, 670, 300, -8], ['d', 560, -30, 200, 6],
     ['w', 940, 150, 180, -20], ['d', 1170, 50, 300, 12], ['g', 1180, 390, 220, -10], ['g', 1010, 690, 270, 16]] };
-  const TALL = { w: 390, h: 844, notes: [
+  const TALL = { w: 390, h: 844, play: 0.7, notes: [
     ['g', -30, 60, 190, -14], ['d', 210, 110, 200, 12], ['w', 24, 176, 130, 8], ['w', 14, 655, 150, -10], ['g', 225, 615, 210, 8]] };
 
   /* How hard the round is. Only one finger counts at a time, a grab is followed by a
@@ -57,7 +59,6 @@
   const HARD = {
     speed: [0.28, 0.5],   // the original speed, as a share of the screen per second
     speedUp: 0,           // no speed-up as time runs out
-    shrink: 0.7,          // notes are 30% smaller than at rest while you play
     gap: 160,             // ms after a grab before the next one counts
     miss: 450             // ms locked out after tapping empty space
   };
@@ -96,13 +97,13 @@
     };
   })();
 
-  let notes = [], count = 0, left = 0, last = 0, raf = 0, hop = 0, lock = 0;
+  let set = WIDE, notes = [], count = 0, left = 0, last = 0, raf = 0, hop = 0, lock = 0;
   const rand = (a, b) => a + Math.random() * (b - a);
   const place = n => { n.el.style.transform = `translate(${n.x}px,${n.y}px) rotate(${n.r}deg)`; };
 
   function layout() {
     const W = game.clientWidth, H = game.clientHeight;
-    const set = W / H > 0.9 ? WIDE : TALL;
+    set = W / H > 0.9 ? WIDE : TALL;
     const k = Math.min(1.15, Math.max(0.6, Math.min(W / set.w, H / set.h)));
     layer.textContent = '';
     notes = set.notes.map(([c, x, y, w, r]) => {
@@ -254,7 +255,7 @@
     sfx.unlock();
     result.hidden = true;
     for (const n of notes) {
-      n.w *= HARD.shrink; n.h *= HARD.shrink;
+      n.w *= set.play; n.h *= set.play;
       n.el.style.width = n.w + 'px';
       n.el.style.height = n.h + 'px';
       n.el.style.fontSize = n.w * 0.153 + 'px';
