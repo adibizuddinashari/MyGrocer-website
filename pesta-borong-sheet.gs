@@ -10,7 +10,7 @@
    After changing this code, use Deploy > Manage deployments > Edit > New version,
    so the URL stays the same.
 
-   Kept outside pesta-borong/ so the deploy does not copy it to the server. */
+   Kept outside xl/ so the deploy does not copy it to the server. */
 
 const SHEET = 'Sheet1';
 

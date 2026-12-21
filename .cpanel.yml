@@ -6,4 +6,4 @@ deployment:
     - /bin/cp -R assets $DEPLOYPATH
     - /bin/cp -R images $DEPLOYPATH
     - '/bin/cp -R "brand assets" $DEPLOYPATH'
-    - /bin/cp -R pesta-borong $DEPLOYPATH
+    - /bin/cp -R xl $DEPLOYPATH
