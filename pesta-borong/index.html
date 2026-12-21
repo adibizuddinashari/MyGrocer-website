@@ -43,7 +43,7 @@
     </div>
   </section>
 
-  <!-- After the game: replaces the game once a voucher is won (one game per member) -->
+  <!-- After the game: replaces the game once a voucher is won. Replays are open until it is saved -->
   <section class="done" id="selesai" aria-labelledby="doneTitle" hidden>
     <span class="brand done-logo"><img src="assets/img/logo.webp" width="1200" height="130" alt="MyGrocer XL"><b class="tag" data-tag hidden></b></span>
     <div class="pile pile-l" aria-hidden="true"><i class="n-d">Hi Bos</i><i class="n-w">Hi Bos</i><i class="n-g">Hi Bos</i></div>
@@ -55,6 +55,7 @@
       <p class="done-text" id="doneText"></p>
       <p class="done-actions">
         <a class="btn" id="doneGo" href="#pas"></a>
+        <button class="link" id="doneReplay" type="button" data-replay>Main lagi</button>
         <a class="link" id="doneLink" href="#bayar"></a>
       </p>
     </div>
@@ -78,7 +79,7 @@
     <form class="result-form form" id="simpan" novalidate data-signup="baucar">
       <div>
         <h3 class="form-title">Simpan <span data-voucher></span> bos.</h3>
-        <p>Guna di Pesta Borong Puchong, 2–3 Januari.</p>
+        <p>Guna di MyGrocer Puchong, sah hingga <span data-until></span>.</p>
       </div>
       <div class="fields">
         <p class="field"><label for="a-nama">Nama</label><input id="a-nama" name="nama" autocomplete="name" required></p>
@@ -90,11 +91,11 @@
         <p class="form-error" role="alert" hidden></p>
         <p class="demo" hidden>Mod demo: maklumat tidak dihantar.</p>
         <p class="consent">Dengan mendaftar, bos setuju dengan <a href="terma.html">terma ahli</a> dan <a href="privasi.html">privasi</a>.</p>
-        <p class="pair"><a class="link" href="#pas">Terus ke laman</a></p>
+        <p class="pair"><button class="link" type="button" data-replay>Main lagi</button><a class="link" href="#pas">Terus ke laman</a></p>
       </div>
     </form>
     <div class="result-form" id="sudah" hidden>
-      <div><h3 class="form-title">Baucar <span data-voucher></span> dah ada dalam pas bos.</h3><p>Guna di Pesta Borong Puchong, 2–3 Januari.</p></div>
+      <div><h3 class="form-title">Baucar <span data-voucher></span> dah ada dalam pas bos.</h3><p>Guna di MyGrocer Puchong, sah hingga <span data-until></span>.</p></div>
       <div class="form-end"><a class="btn" href="#pas">Tengok pas saya</a></div>
     </div>
   </section>
@@ -145,7 +146,7 @@
         <div class="part full-turn"><p><b>1</b><span>giliran mesin tangkap duit</span><small>Untuk setiap resit belian</small></p></div>
         <div class="part full-info">
           <div><p class="full-date">2–3 Jan 27</p><p id="fullMeta">Puchong</p></div>
-          <p class="full-voucher" id="fullVoucher" hidden>Baucar <span data-voucher></span></p>
+          <p class="full-voucher" id="fullVoucher" hidden>Baucar <span data-voucher></span><small>Sah hingga <span data-until></span></small></p>
         </div>
       </div>
       <div class="full-actions">
@@ -184,13 +185,16 @@
 
   <!-- Event -->
   <section class="event" id="lokasi" aria-labelledby="eventTitle">
-    <img class="gate" src="assets/img/gate-1920.webp" srcset="assets/img/gate-900.webp 900w, assets/img/gate-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Papan tanda kuning MyGrocer Sdn. Bhd. di pagar gudang Puchong" loading="lazy">
+    <div class="place">
+      <img src="assets/img/hq-1280.webp" srcset="assets/img/hq-800.webp 800w, assets/img/hq-1280.webp 1280w" sizes="(max-width:800px) 100vw, 66vw" width="1280" height="960" alt="Bangunan gudang MyGrocer di Puchong" loading="lazy">
+      <img src="assets/img/stok-1280.webp" srcset="assets/img/stok-800.webp 800w, assets/img/stok-1280.webp 1280w" sizes="(max-width:800px) 100vw, 60vw" width="1280" height="960" alt="Kotak dan tin stok tersusun di rak MyGrocer" loading="lazy">
+    </div>
     <div class="event-row">
       <div>
         <h2 id="eventTitle"><span class="date">2–3 Jan 27</span> <span class="event-name">Pesta Borong di Puchong</span></h2>
       </div>
       <div class="where">
-        <address>No. 19, Jalan PP 11/4, Alam Perdana Industrial Park, Taman Putra Perdana, 47130 Puchong. Cari papan kuning MyGrocer.</address>
+        <address>No. 19, Jalan PP 11/4, Alam Perdana Industrial Park, Taman Putra Perdana, 47130 Puchong. Cari bangunan MyGrocer.</address>
         <div class="where-links">
           <a class="btn" href="https://waze.com/ul?q=MyGrocer%20Sdn%20Bhd%20Jalan%20PP%2011%2F4%20Puchong&amp;navigate=yes" target="_blank" rel="noopener">Buka Waze</a>
           <a class="btn btn-dark-line" href="https://www.google.com/maps/search/?api=1&amp;query=MyGrocer%20Sdn.%20Bhd.%20(HQ%20%26%20Warehouse)%20Puchong" target="_blank" rel="noopener">Google Maps</a>
@@ -215,6 +219,8 @@ Percuma!</h2>
           <label class="chip"><input type="radio" name="niaga" value="Pasar malam" checked><span>Pasar malam</span></label>
           <label class="chip"><input type="radio" name="niaga" value="Gerai"><span>Gerai</span></label>
           <label class="chip"><input type="radio" name="niaga" value="Kedai makan"><span>Kedai makan</span></label>
+          <label class="chip"><input type="radio" name="niaga" value="Lain-lain"><span>Lain-lain</span></label>
+          <p class="field lain" id="lainBox" hidden><label for="b-lain">Nyatakan, contoh niaga dari rumah</label><input id="b-lain" name="niaga_lain" maxlength="60" autocomplete="off"></p>
         </fieldset>
         <button class="btn btn-yellow" type="submit">Daftar</button>
       </div>

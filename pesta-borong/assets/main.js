@@ -12,6 +12,10 @@
     if (new URLSearchParams(location.search).has('reset')) localStorage.removeItem(KEY);
     saved = { ...saved, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
   } catch {}
+  const cap = n => Math.min(cfg.maxVoucher, Math.max(0, Math.floor(Number(n) || 0)));
+  saved.voucher = cap(saved.voucher);
+  // Last day a voucher saved now can be used
+  const lastDay = () => Math.max(Date.now(), Date.parse(cfg.voucherFrom + 'T00:00:00+08:00')) + (cfg.voucherDays - 1) * 864e5;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
 
   $$('.demo').forEach(el => { el.hidden = !!cfg.formEndpoint; });
@@ -29,7 +33,7 @@
   let ready = false;
   const setStage = s => { root.dataset.stage = s; if (s === 'page' && ready) toPage(); };
   const deep = location.hash && location.hash !== '#main' && document.querySelector(location.hash);
-  // One game per member: once a voucher is won the game is gone, so the page opens as normal
+  // Once a voucher is won the page opens as normal; "Main lagi" brings the game back until it is saved
   setStage(deep || saved.voucher > 0 ? 'page' : 'game');
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]:not([href="#"])');
@@ -275,21 +279,21 @@
 
   function finish() {
     open();
-    if (!count) {
+    // Nothing caught and no voucher yet: stay and try again. With a voucher from an earlier round, go back to it
+    if (!count && !saved.voucher) {
       title.textContent = 'Alamak bos, terlepas semua! Cuba lagi.';
       start.focus({ preventScroll: true });
       return;
     }
-    sfx.end();
-    // The first round that catches anything is the only one: its voucher is kept
-    saved.voucher = Math.min(cfg.maxVoucher, count * cfg.ringgitPerNote);
-    saved.caught = count;
-    save();
-    showResult();
+    if (count) sfx.end();
+    // Play as often as you like until the voucher is saved: the best round is the one kept
+    const got = cap(count * cfg.ringgitPerNote), best = saved.voucher;
+    if (got >= best) { saved.voucher = got; saved.caught = count; save(); }
+    showResult(got < best ? `Kali ini ${count} keping. Baucar terbaik bos kekal.` : '');
   }
 
-  function showResult() {
-    $('#resultCount').textContent = `Power bos, ${saved.caught || saved.voucher} keping!`;
+  function showResult(note) {
+    $('#resultCount').textContent = note || `Power bos, ${saved.caught || saved.voucher} keping!`;
     showVoucher();
     $('#simpan').hidden = saved.claimed;
     $('#sudah').hidden = !saved.claimed;
@@ -314,7 +318,12 @@
     })(from);
   }
 
+  // e.g. "8 Januari 2027"
+  const untilText = () => new Date(saved.until || lastDay())
+    .toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' });
+
   function showVoucher() {
+    $$('[data-until]').forEach(el => { el.textContent = untilText(); });
     $$('[data-voucher]').forEach(el => { el.textContent = rm(saved.voucher); });
     $('#sumStock').textContent = rm(cfg.exampleStock);
     $('#sumMinus').textContent = '−' + rm(saved.voucher);
@@ -322,6 +331,18 @@
   }
 
   start.addEventListener('click', play);
+
+  // "Main lagi": back to the game screen and straight into a new round
+  function replay() {
+    if (saved.claimed) return;
+    done.hidden = true;
+    result.hidden = true;
+    game.hidden = false;
+    setStage('game');
+    open();
+    play();
+  }
+  $$('[data-replay]').forEach(b => b.addEventListener('click', replay));
 
   /* ---------- After the game: A (voucher saved) or B (not saved yet) ---------- */
   const done = $('#selesai'), doneGo = $('#doneGo'), doneLink = $('#doneLink');
@@ -335,8 +356,9 @@
     $('#doneCount').textContent = `Power bos, ${saved.caught || saved.voucher} keping ditangkap.`;
     $('#doneTitle').textContent = kept ? 'Voucher anda selamat dalam tiket masuk' : 'Baucar bos belum disimpan.';
     $('#doneText').textContent = kept
-      ? 'Guna di Pesta Borong Puchong, 2–3 Januari. Satu permainan setiap ahli.'
-      : 'Daftar percuma, baucar masuk dalam pas. Satu permainan setiap ahli.';
+      ? `Guna di MyGrocer Puchong, sah hingga ${untilText()}.`
+      : `Belum puas hati? Main lagi, baucar terbaik bos kekal. Maksimum ${rm(cfg.maxVoucher)}.`;
+    $('#doneReplay').hidden = kept;
     doneGo.textContent = kept ? 'tiket masuk' : `Simpan baucar ${rm(saved.voucher)}`;
     doneGo.setAttribute('href', kept ? '#pas' : '#baucar');
     doneLink.textContent = kept ? 'Kira bayaran stok' : 'Terus ke laman';
@@ -427,7 +449,7 @@
   }
 
   $$('[data-signup]').forEach(form => {
-    const inputs = $$('.field input', form), fail = $('.form-error', form), btn = $('[type=submit]', form);
+    const inputs = $$('.field input[required]', form), fail = $('.form-error', form), btn = $('[type=submit]', form);
     inputs.forEach(i => i.addEventListener('input', () => { if (i.hasAttribute('aria-invalid')) check(i); }));
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -436,9 +458,11 @@
       if (bad.length) return bad[0].focus();
       btn.disabled = true;
       try {
-        let code = '';
+        let code = '', until = 0;
         if (cfg.formEndpoint) {
           const data = Object.fromEntries(new FormData(form));
+          if (data.niaga === 'Lain-lain' && data.niaga_lain?.trim()) data.niaga = `Lain-lain: ${data.niaga_lain.trim()}`;
+          delete data.niaga_lain;
           const res = await fetch(cfg.formEndpoint, {
             method: 'POST',
             // text/plain keeps this a simple request: Google Apps Script cannot answer a CORS preflight
@@ -451,13 +475,17 @@
           code = reply.code || '';
           // One voucher per WhatsApp number: a number that signed up before keeps its first voucher
           if (typeof reply.baucar === 'number' && reply.baucar !== saved.voucher) {
-            saved.voucher = reply.baucar;
-            saved.caught = Math.round(reply.baucar / cfg.ringgitPerNote);
+            saved.voucher = cap(reply.baucar);
+            saved.caught = Math.round(saved.voucher / cfg.ringgitPerNote);
           }
+          until = Date.parse(reply.sah) || 0;
         }
         saved.step = 2;
         saved.code = code || saved.code;
-        if (saved.voucher) saved.claimed = true;
+        if (saved.voucher) {
+          saved.claimed = true;
+          saved.until = until || lastDay();
+        }
         save();
         form.reset();
         result.hidden = true;
@@ -470,6 +498,10 @@
       }
     });
   });
+
+  // "Lain-lain" opens an optional line to write in the kind of business
+  const lain = $('#lainBox');
+  $$('[name=niaga]').forEach(r => r.addEventListener('change', () => { lain.hidden = r.value !== 'Lain-lain'; }));
 
   /* ---------- Ways to pay: the monthly sum opens only for instalments ---------- */
   const ways = $$('#ways button');

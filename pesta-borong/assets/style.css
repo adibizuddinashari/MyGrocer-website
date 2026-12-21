@@ -166,6 +166,7 @@ a{color:inherit}
 .full-date{font:800 44px/52px var(--head)}
 .full-info p:not(.full-date){font-weight:600}
 .full-info .full-voucher{font:800 28px/36px var(--head)}
+.full-voucher small{display:block;font:600 17px/26px "Noto Sans",system-ui,sans-serif}
 .full-actions{display:flex;gap:16px;margin-top:24px}
 
 /* Ways to pay */
@@ -199,7 +200,9 @@ a{color:inherit}
 
 /* Event */
 .event{background:var(--yellow)}
-.gate{width:100%;height:clamp(240px,34.7vw,560px);object-fit:cover;object-position:50% 50%}
+.place{display:grid;grid-template-columns:2fr 1fr}
+.place img{width:100%;height:clamp(240px,38vw,620px);object-fit:cover}
+.place img:first-child{object-position:50% 42%}
 .event-row{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:80px var(--edge)}
 .event h2{color:var(--deep);display:flex;flex-direction:column;gap:12px}
 .date{font-size:clamp(52px,8.9vw,128px);line-height:1.03;font-feature-settings:"lnum";white-space:nowrap}
@@ -220,6 +223,7 @@ a{color:inherit}
 .join-end .btn{min-height:64px;width:calc((100% - 48px)/3);font-size:19px}
 fieldset{display:flex;flex-wrap:wrap;gap:12px}
 legend{margin-bottom:8px;padding:0}
+.lain{flex-basis:100%;margin-top:8px}
 .chip input{position:absolute;opacity:0}
 .chip{position:relative}
 .chip span{display:flex;align-items:center;height:64px;padding:0 24px;border:2px solid #fff;font-weight:600;font-size:17px;cursor:pointer;transition:background-color .15s}
@@ -302,6 +306,8 @@ legend{margin-bottom:8px;padding:0}
   .plans>div{font-size:22px;line-height:30px;min-height:72px;padding-inline:12px}
   .plans dt,.plans dd{white-space:nowrap}
   .plans>div:first-child{font-size:23px;line-height:32px;min-height:84px;gap:8px}
+  .place{grid-template-columns:1fr}
+  .place img{height:62vw}
   .event-row{padding-block:56px}
   .where{width:100%}
   .where-links .btn{flex:1;padding-inline:12px}
