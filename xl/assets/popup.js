@@ -4,15 +4,15 @@
    The link follows the folder this file sits in, so renaming the folder is safe.
    Shows on every visit and refresh, and stops by itself after the fair. */
 (() => {
-  const ENDS = '2027-01-05T00:00:00+08:00';
+  const ENDS = '2027-01-04T00:00:00+08:00';
   const page = new URL('../', document.currentScript.src).href;
   const mast = new URL('img/masthead.webp', document.currentScript.src).href;
 
   if (Date.now() >= Date.parse(ENDS)) return;
 
   const TEXT = {
-    ms: { title: 'Pesta Borong di Puchong', date: '2–4 Januari 2027', offer: 'Borong dulu, bayar kemudian. Diskaun 30% semua item, sehingga RM150 setiap transaksi.', go: 'Lihat tawaran Pesta Borong', close: 'Tutup' },
-    en: { title: 'Pesta Borong in Puchong', date: '2–4 January 2027', offer: 'Shop wholesale now, pay later. 30% off every item, up to RM150 per transaction.', go: 'See the Pesta Borong offer', close: 'Close' }
+    ms: { title: 'Pesta Borong di Puchong', date: '2–3 Januari 2027', offer: 'Borong dulu, bayar kemudian. Diskaun 30% semua item, sehingga RM150 setiap transaksi.', go: 'Lihat tawaran Pesta Borong', close: 'Tutup' },
+    en: { title: 'Pesta Borong in Puchong', date: '2–3 January 2027', offer: 'Shop wholesale now, pay later. 30% off every item, up to RM150 per transaction.', go: 'See the Pesta Borong offer', close: 'Close' }
   };
 
   const css = document.createElement('style');
