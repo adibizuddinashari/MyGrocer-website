@@ -668,7 +668,7 @@ function StoreLoc(){
       num: t("IBU PEJABAT & GUDANG","HQ & WAREHOUSE"),
       name: "MyGrocer Sdn. Bhd. · " + t("Ibu Pejabat & Gudang","HQ & Warehouse"),
       addr: ["19, Jalan PP 11/4,","Alam Perdana Industrial Park,","47130 Puchong, Selangor."],
-      lat: null, lng: null,
+      lat: 2.9384276, lng: 101.6015503,
       query: "19, Jalan PP 11/4, Alam Perdana Industrial Park, 47130 Puchong, Selangor",
       tags: [],
       open: false,
@@ -678,8 +678,8 @@ function StoreLoc(){
 
   function makeIcon(idx, isActive){
     const store = STORES[idx];
-    const size = isActive ? 38 : store.open ? 30 : 26;
-    const bg = store.open ? '#863694' : '#aaa';
+    const size = isActive ? 38 : (store.open || store.hq) ? 30 : 26;
+    const bg = store.hq ? '#1B1430' : store.open ? '#863694' : '#aaa';
     const border = isActive ? '3px solid #FFDE17' : '2px solid #fff';
     return L.divIcon({
       html: '<div style="width:'+size+'px;height:'+size+'px;background:'+bg+';border:'+border+';border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35)"></div>',
@@ -704,7 +704,8 @@ function StoreLoc(){
       marker.on('click', () => setActive(i));
       markersRef.current[i] = marker;
     });
-    const group = L.featureGroup(markersRef.current.filter(Boolean));
+    // Frame the stores on load; the Puchong HQ pin shows when it is picked
+    const group = L.featureGroup(markersRef.current.filter((m, i) => m && !STORES[i].hq));
     groupRef.current = group;
     map.fitBounds(group.getBounds().pad(0.5));
     markersRef.current[0]?.openPopup();
