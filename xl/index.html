@@ -78,10 +78,9 @@ button,input{font:inherit;color:inherit}
 .photo{position:relative;width:496px;height:620px}
 .photo-frame{position:absolute;inset:0;overflow:clip}
 .photo-frame img{width:100%;height:118%;object-fit:cover;margin-top:-9%;will-change:transform}
-.sticker{position:absolute;left:-56px;top:432px;background:var(--main);padding:20px 28px;transform-origin:0 0;will-change:transform}
-.sticker-in{rotate:-6deg}
+.sticker{position:absolute;left:-56px;top:432px;background:var(--main);padding:20px 28px;transform-origin:0 0;rotate:-6deg;will-change:transform}
 .sticker b{display:block;font:800 96px/96px var(--head);letter-spacing:-.03em;color:var(--yellow)}
-.sticker span{display:block;font-size:18px;font-weight:700;line-height:26px;color:#fff}
+.sticker span{display:block;font-size:18px;font-weight:700;line-height:26px;color:#fff;text-align:center}
 
 /* Hero load sequence */
 .js .load{opacity:0;transform:translateY(24px)}
@@ -246,8 +245,9 @@ button,input{font:inherit;color:inherit}
   .when p{font-size:16px;line-height:26px}.when strong{font-size:inherit}
   .cta-row .btn{flex:1 1 100%}
   .photo{justify-self:stretch;max-width:none}
-  .sticker{left:-8px;padding:14px 20px}
-  .sticker b{font-size:64px;line-height:64px}
+  .sticker{left:auto;right:-4px;top:auto;bottom:24px;padding:12px 18px}
+  .sticker b{font-size:56px;line-height:58px}
+  .sticker span{font-size:14px;line-height:20px;text-align:left}
   .band{height:64px}.band-track{gap:28px}.band-track span{font-size:22px}
   .save-big p{font-size:22px;line-height:30px}
   .save-grid>*{min-width:0}
