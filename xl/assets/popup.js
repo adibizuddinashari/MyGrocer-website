@@ -6,7 +6,7 @@
 (() => {
   const ENDS = '2027-01-04T00:00:00+08:00';
   const page = new URL('../', document.currentScript.src).href;
-  const mast = new URL('img/masthead.webp', document.currentScript.src).href;
+  const mast = new URL('img/masthead-2027.webp', document.currentScript.src).href;
 
   if (Date.now() >= Date.parse(ENDS)) return;
 
