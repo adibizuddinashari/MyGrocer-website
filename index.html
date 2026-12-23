@@ -234,6 +234,8 @@
   .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .foot-col a{color:rgba(255,255,255,.7);font-size:14px}
   .foot-col a:hover{color:#fff}
+  .foot-addr{color:rgba(255,255,255,.7);font-size:14px;line-height:1.6;margin-top:6px}
+  .foot-addr b{color:#fff;font-weight:600}
   .foot-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
   .foot-copy{color:rgba(255,255,255,.5);font-size:13px}
   .foot-copy b{color:#fff}
@@ -662,6 +664,16 @@ function StoreLoc(){
       tags: [],
       open: false,
     },
+    {
+      num: t("IBU PEJABAT & GUDANG","HQ & WAREHOUSE"),
+      name: "MyGrocer Sdn. Bhd. · " + t("Ibu Pejabat & Gudang","HQ & Warehouse"),
+      addr: ["19, Jalan PP 11/4,","Alam Perdana Industrial Park,","47130 Puchong, Selangor."],
+      lat: null, lng: null,
+      query: "19, Jalan PP 11/4, Alam Perdana Industrial Park, 47130 Puchong, Selangor",
+      tags: [],
+      open: false,
+      hq: true,
+    },
   ];
 
   function makeIcon(idx, isActive){
@@ -725,7 +737,7 @@ function StoreLoc(){
             <div className="loc-dropdown">
               <select className="loc-select" value={active} onChange={e=>setActive(+e.target.value)}>
                 {STORES.map((store, i) => (
-                  <option key={i} value={i}>{store.open ? store.name : store.name+" · "+t("Akan Datang","Coming Soon")}</option>
+                  <option key={i} value={i}>{(store.open || store.hq) ? store.name : store.name+" · "+t("Akan Datang","Coming Soon")}</option>
                 ))}
               </select>
               <span className="loc-select-arrow">&#9660;</span>
@@ -739,6 +751,10 @@ function StoreLoc(){
               <div className="loc-hours">
                 <span><b>{s.hours}</b></span>
                 <span className="mono"><b>{s.hoursVal}</b></span>
+              </div>
+            ) : s.hq ? (
+              <div className="loc-soon">
+                {t("Ini ibu pejabat dan gudang kami, bukan kedai runcit.","This is our head office and warehouse, not a retail store.")}
               </div>
             ) : (
               <div className="loc-soon">
@@ -759,10 +775,10 @@ function StoreLoc(){
                 {s.tags.map(tag => <span key={tag} className="loc-tag">{tag}</span>)}
               </div>
             )}
-            {s.lat != null && (
+            {(s.lat != null || s.query) && (
             <div className="loc-actions">
-              <a href={`https://waze.com/ul?ll=${s.lat},${s.lng}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{justifyContent:'center'}}><I.waze/> Waze</a>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`} target="_blank" rel="noopener noreferrer" className="btn btn-yellow" style={{justifyContent:'center'}}><I.gmaps/> Google Maps</a>
+              <a href={s.lat != null ? `https://waze.com/ul?ll=${s.lat},${s.lng}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(s.query)}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{justifyContent:'center'}}><I.waze/> Waze</a>
+              <a href={s.lat != null ? `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}`} target="_blank" rel="noopener noreferrer" className="btn btn-yellow" style={{justifyContent:'center'}}><I.gmaps/> Google Maps</a>
             </div>
             )}
           </div>
@@ -807,6 +823,13 @@ function Footer(){
               <h5>{t("Hubungi","Contact")}</h5>
               <ul>
                 <li><a href="mailto:hello@mygrocer.com.my">hello@mygrocer.com.my</a></li>
+                <li className="foot-addr">
+                  <b>{t("Ibu Pejabat & Gudang","HQ & Warehouse")}</b><br/>
+                  MyGrocer Sdn. Bhd.<br/>
+                  19, Jalan PP 11/4,<br/>
+                  Alam Perdana Industrial Park,<br/>
+                  47130 Puchong, Selangor.
+                </li>
               </ul>
             </div>
             <div className="foot-col">
