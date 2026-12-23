@@ -54,5 +54,5 @@
     document.body.append(d);
     d.showModal();
   }
-  setTimeout(show, 1500);
+  setTimeout(show, 300);
 })();
